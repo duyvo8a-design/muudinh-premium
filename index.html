@@ -4,29 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mưu Định Premium</title>
+<meta name="description" content="Trợ lý Diễn Võ, đấu thử, xếp đội, tra cứu cho Tam Quốc: Mưu Định Thiên Hạ.">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Mưu Định Premium">
-<meta property="og:description" content="Phát hành bởi Tôn Tẫn.">
+<meta property="og:description" content="Trợ lý Diễn Võ, đấu thử, xếp đội, tra cứu. Phát hành bởi Tôn Tẫn.">
+<meta property="og:url" content="https://duyvo8a-design.github.io/muudinh-premium/">
+<meta property="og:image" content="https://duyvo8a-design.github.io/muudinh-premium/bia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b140e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="bieu-tuong.png">
+<link rel="icon" href="bieu-tuong.png">
 </head>
-<body style="background:#11161e;color:#eee8db;font-family:sans-serif;padding:24px">
+<body style="background:#0b1613;color:#f3ead6;font-family:sans-serif;padding:24px">
 <p id="x">Đang mở...</p>
 <script>
 (async()=>{
   // Mo ban moi nhat: ban-4.html, ban-5.html...
   const co=f=>fetch(f,{method:'HEAD',cache:'no-cache'}).then(r=>r.ok,()=>false);
-  let f='index 3.html';
-  for(let n=4;;n+=5){
+  // Bat dau tu ban da mo lan truoc cho nhanh
+  let cu=8;try{cu=Math.max(8,+localStorage.getItem('mdtp-ban')||8)}catch(e){}
+  let f='ban-'+cu+'.html';
+  for(let n=cu;;n+=5){
     const a=[0,1,2,3,4].map(i=>'ban-'+(n+i)+'.html');
     const k=(await Promise.all(a.map(co))).lastIndexOf(true);
     if(k<0)break;
     f=a[k];
+    if(k<4)break;
   }
+  try{localStorage.setItem('mdtp-ban',f.match(/\d+/)[0])}catch(e){}
   try{
     const r=await fetch(f,{cache:'no-cache'});
     if(!r.ok)throw 0;
     const t=await r.text();
     document.open();document.write(t);document.close();
   }catch(e){
-    document.getElementById('x').innerHTML='<a style="color:#ecca8f" href="'+f+'">Bam vao day de mo trang</a>';
+    document.getElementById('x').innerHTML='<a style="color:#e9bd78" href="'+f+'">Bấm vào đây để mở trang</a>';
   }
 })();
 </script>
