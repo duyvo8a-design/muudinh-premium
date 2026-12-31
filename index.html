@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mưu Định Premium</title>
+<meta property="og:title" content="Mưu Định Premium">
+<meta property="og:description" content="Phát hành bởi Tôn Tẫn.">
+</head>
+<body style="background:#11161e;color:#eee8db;font-family:sans-serif;padding:24px">
+<p id="x">Đang mở...</p>
+<script>
+(async()=>{
+  // Mo ban moi nhat: ban-4.html, ban-5.html...
+  const co=f=>fetch(f,{method:'HEAD',cache:'no-cache'}).then(r=>r.ok,()=>false);
+  let f='index 3.html';
+  for(let n=4;;n+=5){
+    const a=[0,1,2,3,4].map(i=>'ban-'+(n+i)+'.html');
+    const k=(await Promise.all(a.map(co))).lastIndexOf(true);
+    if(k<0)break;
+    f=a[k];
+  }
+  try{
+    const r=await fetch(f,{cache:'no-cache'});
+    if(!r.ok)throw 0;
+    const t=await r.text();
+    document.open();document.write(t);document.close();
+  }catch(e){
+    document.getElementById('x').innerHTML='<a style="color:#ecca8f" href="'+f+'">Bam vao day de mo trang</a>';
+  }
+})();
+</script>
+</body>
+</html>
